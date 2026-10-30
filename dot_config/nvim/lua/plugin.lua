@@ -543,17 +543,8 @@ local opencode_ensure_setup = function()
   end
 end
 
-keymap.map({ "n", "x" }, "<Leader>aa", function()
-  opencode_ensure_setup()
-  opencode.ask("@this: ")
-end)
-
 keymap.map({ "n", "x" }, "<Leader>af", function()
   opencode_ensure_setup()
   opencode.select()
 end)
 
-keymap.map({ "n", "x" }, "<Leader>as", function()
-  opencode_ensure_setup()
-  return opencode.operator("@this")
-end, { expr = true })
