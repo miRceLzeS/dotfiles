@@ -65,7 +65,7 @@ M.autocmd("LspAttach", {
       keymap.map({ "n", "x" }, "<Leader>ui", function()
         lsp.inlay_hint.enable(
           not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }),
-          { bufrn = ev.buf }
+          { bufnr = ev.buf }
         )
       end)
     end

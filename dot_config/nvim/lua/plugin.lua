@@ -39,7 +39,7 @@ end
 -- ==========
 
 -- color scheme
-packadd({ { src = "https://github.com/rose-pine/neovim", name = "rose-pine"} })
+packadd({ { src = "https://github.com/rose-pine/neovim", name = "rose-pine" } })
 require("rose-pine").setup({ styles = { transparency = true } })
 vim.cmd.colorscheme("rose-pine")
 
@@ -272,7 +272,7 @@ autocmd("BufReadPost", {
   pattern = "*.md",
   callback = function()
     packadd({ "https://github.com/MeanderingProgrammer/render-markdown.nvim" })
-    require("render-markdown").setup({ completions = { lsp = { enabled = true } } })
+    require("render-markdown").setup({ completions = { lsp = { enabled = false } } })
   end
 })
 
@@ -451,95 +451,70 @@ keymap.map({ "n", "x" }, "<Leader>g", function()
   return "<Cmd>Neogit<CR>"
 end, { expr = true })
 
-local fzf_lua
-local fzf_lua_ensure_setup = function()
+lazy(function()
   packadd({ "https://github.com/ibhagwan/fzf-lua" })
+  local fzf_lua = require("fzf-lua")
 
-  if not fzf_lua then
-    fzf_lua = require("fzf-lua")
-    fzf_lua.register_ui_select()
-    fzf_lua.setup({
-      { "hide" },
-      winopts = {
-        relative = "editor",
-        row = 1,
-        col = 0,
-        width = 1,
-        height = 0.45,
-        border = "rounded",
-        preview = {
-          hidden = false,
-          layout = "horizontal",
-          horizontal = "right:50%",
-        },
+  fzf_lua.register_ui_select()
+  fzf_lua.setup({
+    { "hide" },
+    winopts = {
+      relative = "editor",
+      row = 1,
+      col = 0,
+      width = 1,
+      height = 0.45,
+      border = "rounded",
+      preview = {
+        hidden = false,
+        layout = "horizontal",
+        horizontal = "right:50%",
       },
-      fzf_opts = {
-        ["--layout"] = "reverse-list",
-      },
-      fzf_colors = {
-        ["bg"] = "-1",
-        ["gutter"] = "-1",
-      },
+    },
+    fzf_opts = {
+      ["--layout"] = "reverse-list",
+    },
+    fzf_colors = {
+      ["bg"] = "-1",
+      ["gutter"] = "-1",
+    },
+  })
+
+  keymap.map("n", "gr", fzf_lua.lsp_references)
+
+  keymap.map("n", "gd", fzf_lua.lsp_definitions)
+
+  keymap.map("n", "gi", fzf_lua.lsp_implementations)
+
+  keymap.map("n", "<Leader>s", fzf_lua.lsp_document_symbols)
+
+  keymap.map("n", "<Leader>S", fzf_lua.lsp_workspace_symbols)
+
+  keymap.map("n", "<Leader>/", fzf_lua.live_grep)
+
+  keymap.map("n", "<Leader>f", function()
+    fzf_lua.files({ cwd = vim.uv.cwd() })
+  end)
+
+  keymap.map("n", "<Leader>F", function()
+    fzf_lua.files({ cwd = require("util").getroot() })
+  end)
+
+  keymap.map("n", "<Leader>h", function()
+    fzf_lua.oldfiles({
+      cwd = vim.uv.cwd(),
+      cwd_only = true,
+      include_current_session = true,
     })
-  end
-end
+  end)
 
-keymap.map("n", "gr", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.lsp_references()
-end)
-
-keymap.map("n", "gd", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.lsp_definitions()
-end)
-
-keymap.map("n", "gi", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.lsp_implementations()
-end)
-
-keymap.map("n", "<Leader>s", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.lsp_document_symbols()
-end)
-
-keymap.map("n", "<Leader>S", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.lsp_workspace_symbols()
-end)
-
-keymap.map("n", "<Leader>/", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.live_grep()
-end)
-
-keymap.map("n", "<Leader>f", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.files({ cwd = vim.uv.cwd() })
-end)
-
-keymap.map("n", "<Leader>F", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.files({ cwd = require("util").getroot() })
-end)
-
-keymap.map("n", "<Leader>h", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.oldfiles({
-    cwd = vim.uv.cwd(),
-    cwd_only = true,
-    include_current_session = true,
-  })
-end)
-
-keymap.map("n", "<Leader>H", function()
-  fzf_lua_ensure_setup()
-  fzf_lua.oldfiles({
-    cwd = require("util").getroot(),
-    cwd_only = true,
-    include_current_session = true,
-  })
+  keymap.map("n", "<Leader>H", function()
+    fzf_lua.oldfiles({
+      cwd = require("util").getroot(),
+      cwd_only = true,
+      include_current_session = true,
+    })
+  end)
 end)
 
 local grug_far
@@ -557,4 +532,28 @@ end
 keymap.map("n", "<Leader>r", function()
   grug_far_ensure_setup()
   return "<Cmd>GrugFar<CR>"
+end, { expr = true })
+
+local opencode
+local opencode_ensure_setup = function()
+  packadd({ "https://github.com/nickjvandyke/opencode.nvim" })
+
+  if not opencode then
+    opencode = require("opencode")
+  end
+end
+
+keymap.map({ "n", "x" }, "<Leader>aa", function()
+  opencode_ensure_setup()
+  opencode.ask("@this: ")
+end)
+
+keymap.map({ "n", "x" }, "<Leader>af", function()
+  opencode_ensure_setup()
+  opencode.select()
+end)
+
+keymap.map({ "n", "x" }, "<Leader>as", function()
+  opencode_ensure_setup()
+  return opencode.operator("@this")
 end, { expr = true })

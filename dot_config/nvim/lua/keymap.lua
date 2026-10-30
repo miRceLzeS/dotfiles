@@ -20,10 +20,10 @@ end
 
 -- [NOTE] operations inside buffer
 -- === misc & muscle memory ===
-M.del({ "n", "v" }, "s")
-M.del({ "n", "v" }, "S")
-M.nop({ "n", "v", "i" }, "<C-n>")
-M.del({ "n", "v", "i" }, "<C-p>")
+M.nop({ "n", "x" }, "s")
+M.nop({ "n", "x" }, "S")
+M.nop({ "n", "x", "i" }, "<C-n>")
+M.nop({ "n", "x", "i" }, "<C-p>")
 
 M.map("n", "<Esc>", "<Cmd>nohlsearch<CR>")
 M.map("t", "<Esc>", "<C-\\><C-n>")
