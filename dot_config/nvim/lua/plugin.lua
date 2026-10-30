@@ -547,4 +547,3 @@ keymap.map({ "n", "x" }, "<Leader>af", function()
   opencode_ensure_setup()
   opencode.select()
 end)
-

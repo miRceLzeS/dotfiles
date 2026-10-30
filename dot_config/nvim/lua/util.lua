@@ -13,9 +13,11 @@ function M.getroot()
   return root
 end
 
-function M.rel_to_pwd(path)
+function M.rel_to_base(path, base)
   local target = vim.fs.normalize(vim.fs.abspath(path))
-  local base = vim.fs.normalize(vim.fs.abspath(vim.fn.getcwd()))
+  if not base then
+    base = vim.fs.normalize(vim.fs.abspath(vim.fn.getcwd()))
+  end
 
   local rel = vim.fs.relpath(base, target)
   if rel then
@@ -40,16 +42,18 @@ end
 function M.get_ref_from_selected()
   local file = vim.api.nvim_buf_get_name(0)
   if file == "" then return end
+  file = M.rel_to_base(file, M.getroot())
 
   -- get position
   local start, fin = vim.fn.getpos("v"), vim.fn.getpos(".")
   local start_row, fin_row = start[2], fin[2]
 
-  -- reverse select
+  -- when select from bottom to top
   if start_row > fin_row then
     start_row, fin_row = fin_row, start_row
   end
 
+  -- format output
   local ref = string.format("%s:%d", file, start_row)
   if start_row ~= fin_row then
     ref = ref .. string.format("-%d", fin_row)
