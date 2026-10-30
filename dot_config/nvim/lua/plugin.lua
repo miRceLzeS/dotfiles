@@ -39,7 +39,7 @@ end
 -- ==========
 
 -- color scheme
-packadd({ "https://github.com/rose-pine/neovim" })
+packadd({ { src = "https://github.com/rose-pine/neovim", name = "rose-pine"} })
 require("rose-pine").setup({ styles = { transparency = true } })
 vim.cmd.colorscheme("rose-pine")
 

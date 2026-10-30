@@ -10,10 +10,10 @@ M.autocmd("TextYankPost", {
 })
 
 M.autocmd("FileType", {
-pattern = "*",
-callback = function(ev)
-pcall(vim.treesitter.start, ev.buf)
-end,
+  pattern = "*",
+  callback = function(ev)
+    pcall(vim.treesitter.start, ev.buf)
+  end,
 })
 
 M.autocmd("PackChanged", {

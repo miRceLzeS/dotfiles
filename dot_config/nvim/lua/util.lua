@@ -37,4 +37,27 @@ function M.rel_to_pwd(path)
   return target
 end
 
+function M.get_ref_from_selected()
+  local file = vim.api.nvim_buf_get_name(0)
+  if file == "" then return end
+
+  -- get position
+  local start, fin = vim.fn.getpos("v"), vim.fn.getpos(".")
+  local start_row, fin_row = start[2], fin[2]
+
+  -- reverse select
+  if start_row > fin_row then
+    start_row, fin_row = fin_row, start_row
+  end
+
+  local ref = string.format("%s:%d", file, start_row)
+  if start_row ~= fin_row then
+    ref = ref .. string.format("-%d", fin_row)
+  end
+
+  vim.fn.setreg("+", ref)
+  vim.notify("Reference: " .. ref, vim.log.levels.INFO)
+  vim.defer_fn(function() vim.cmd("echo ''") end, 2000)
+end
+
 return M

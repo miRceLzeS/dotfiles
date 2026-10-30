@@ -65,9 +65,10 @@ M.map("n", "<M-Right>", ">>")
 M.map("x", "<M-Left>", "<gv")
 M.map("x", "<M-Right>", ">gv")
 
-M.map({ "n", "x", "i" }, "<M-d>", "mzyyp`zj", { desc = "Duplicate current line" })
+M.map("n", "<M-d>", "mzyyp`zj", { desc = "Duplicate current line" })
 
-M.map("v", "<Leader>y", '"+y')
+M.map("x", "<Leader>y", '"+y')
+M.map("x", "<Leader>ry", function() require("util").get_ref_from_selected() end)
 
 M.map({ "n", "x" }, "X", "x")
 M.map("n", "x", "V")
@@ -108,9 +109,6 @@ end)
 M.map({ "n", "x" }, "<Leader>D", function()
   vim.diagnostic.setqflist({ open = true, title = "Workspace Diagnostics" })
 end)
-
--- == quickfix list ===
--- see ./plugin/init.lua quicker
 
 -- === plugin ===
 M.map({ "n" }, "<Leader>pu", vim.pack.update)
