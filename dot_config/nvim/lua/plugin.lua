@@ -340,12 +340,12 @@ end)
 -- ==========
 
 lazy(function()
-  packadd({ "https://github.com/smart-splits-nvim/backend-tmux" })
+  packadd({ "https://github.com/smart-splits-nvim/backend-kitty" })
   packadd({ "https://github.com/mrjones2014/smart-splits.nvim" })
 
   local sp = require("smart-splits")
   sp.setup({
-    mux = { backend = "smart-splits-backend-tmux" },
+    mux = { backend = "smart-splits-backend-kitty" },
     move = { at_edge = "wrap" },
     swap = { move_cursor = true },
   })
