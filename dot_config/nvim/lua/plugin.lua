@@ -284,13 +284,7 @@ local multicursor_ensure_setup = function()
     multicursor = require("multicursor-nvim")
     multicursor.setup()
     multicursor.addKeymapLayer(function(layerset)
-      layerset({ "n" }, "<Esc>", function()
-        if not multicursor.cursorsEnabled() then
-          multicursor.enableCursors()
-        else
-          multicursor.clearCursors()
-        end
-      end)
+      layerset("n", "<Esc>", multicursor.clearCursors)
     end)
   end
 end
