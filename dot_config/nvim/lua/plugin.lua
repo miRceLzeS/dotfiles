@@ -528,16 +528,3 @@ keymap.map("n", "<Leader>r", function()
   return "<Cmd>GrugFar<CR>"
 end, { expr = true })
 
-local opencode
-local opencode_ensure_setup = function()
-  packadd({ "https://github.com/nickjvandyke/opencode.nvim" })
-
-  if not opencode then
-    opencode = require("opencode")
-  end
-end
-
-keymap.map({ "n", "x" }, "<Leader>af", function()
-  opencode_ensure_setup()
-  opencode.select()
-end)

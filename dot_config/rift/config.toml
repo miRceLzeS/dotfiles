@@ -118,10 +118,10 @@ new_window_placement = "master"
 # these settings only apply when layout mode == "scrolling"
 [settings.layout.scrolling]
 # width of the active column (0..1 of screen width)
-column_width_ratio = 0.65
+column_width_ratio = 0.5
 # Keep each window's current width when it enters scrolling layout (default: true).
 # Widths outside the min/max column bounds are clamped.
-preserve_window_sizes = false
+preserve_window_sizes = true
 # Fill the usable width when only one scrolling column remains, including stacks.
 # Its stored width returns when another column is added. Window constraints still apply.
 expand_single_column = false
@@ -141,13 +141,13 @@ alignment = "center"
 # - "niri": reveal columns only when needed based on navigation direction
 # 			(disrespects alignment setting above)
 # - "anchored": always align focused column according to `alignment`
-focus_navigation_style = "niri"
+focus_navigation_style = "anchored"
 
 [settings.layout.scrolling.gestures]
 # Enable horizontal scroll gestures to switch columns
-enabled = false
+enabled = true
 # Invert horizontal direction (swap left/right)
-invert_horizontal = false
+invert_horizontal = true
 # Number of fingers required for gesture
 fingers = 3
 # If true, scrolling past the end of the strip will trigger a workspace switch
@@ -417,7 +417,13 @@ workspace_names = [
 #
 # By default there are no app rules; add or uncomment rules below as needed.
 app_rules = [
-  { app_name = "Bitwarden", floating = true, focus = true },
+  { app_name = "bitwarden", floating = true, focus = true },
+  { app_name = "clash", floating = true, focus = true },
+  { app_name = "访达", floating = true, focus = true },
+  { app_name = "finder", floating = true, focus = true },
+  { app_name = "系统设置", floating = true, focus = true },
+  { app_name = "settings", floating = true, focus = true },
+  { app_name = "文本编辑", floating = true, focus = true },
 ]
 
 # Modifier combinations that can be reused in key bindings
@@ -532,7 +538,9 @@ external = "Alt + Meta"
 "transform + 8" = { move_window_to_workspace = 8 }
 "transform + 9" = { move_window_to_workspace = 9 }
 
-"Alt + Tab" = "switch_to_last_workspace"
+"transform + C" = "center_selection"
+
+# "Alt + Tab" = "switch_to_last_workspace"
 
 # commands to change the layout engine of the active workspace
 # "Alt + Ctrl + 1" = { set_workspace_layout = { mode = "traditional" } }
