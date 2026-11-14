@@ -7,8 +7,8 @@
 # - animation_duration: seconds per animation (>= 0.0, typical 0.15–0.35)
 # - animation_fps: frames per second (0.0 = display refresh rate). 60–120 recommended.
 #   ease_in_circ, ease_out_circ, ease_in_out_circ
-animate = false
-animation_duration = 0.3
+animate = true
+animation_duration = 0.7
 animation_fps = 120.0
 
 # Space activation behavior
@@ -16,7 +16,7 @@ animation_fps = 120.0
 #   and you must toggle activation via a keybind (toggle_space_activated).
 # - If false, spaces are managed by default and you can disable specific ones.
 # Default is true; uncomment to change.
-default_disable = false
+default_disable = true
 
 # Mouse/Focus behavior
 # - focus_follows_mouse: moving the mouse into a window focuses it
@@ -259,7 +259,7 @@ skip_empty = true
 # Number of fingers required for swipe
 fingers = 3
 # Normalized horizontal distance (0..1) to trigger swipe for NSTouch-based detection
-distance_pct = 0.08
+distance_pct = 0.35
 # Haptic feedback on swipe
 haptics_enabled = true
 
@@ -326,7 +326,6 @@ reapply_app_rules_on_title_change = false
 #   { workspace = 2, display = ["DELL U2720Q", "left"] }
 # ]
 workspace_rules = []
-
 
 # Default workspace to activate on startup (0-based index).
 # If omitted, defaults to 0 (first workspace). Must be less than default_workspace_count.
@@ -417,13 +416,15 @@ workspace_names = [
 #
 # By default there are no app rules; add or uncomment rules below as needed.
 app_rules = [
-  { app_name = "bitwarden", floating = true, focus = true },
-  { app_name = "clash", floating = true, focus = true },
-  { app_name = "访达", floating = true, focus = true },
-  { app_name = "finder", floating = true, focus = true },
-  { app_name = "系统设置", floating = true, focus = true },
-  { app_name = "settings", floating = true, focus = true },
-  { app_name = "文本编辑", floating = true, focus = true },
+  { app_name = "系统设置", floating = true },
+  { app_name = "访达", floating = true },
+  { app_name = "照片", floating = true },
+  { app_name = "日历", floating = true },
+  { app_name = "提醒事项", floating = true },
+  { app_name = "活动监视器", floating = true },
+  { app_name = "clash", floating = true },
+  { app_name = "tailscale", floating = true },
+  { app_name = "bitwarden", floating = true },
 ]
 
 # Modifier combinations that can be reused in key bindings
@@ -504,8 +505,6 @@ external = "Alt + Meta"
 # - switch_preset_column_width (cycle forward)
 # - switch_preset_column_width = { backwards = true|false }
 
-"move + A" = "toggle_space_activated"
-
 "move + H" = { move_focus = "left" }
 "move + J" = { move_focus = "down" }
 "move + K" = { move_focus = "up" }
@@ -522,10 +521,10 @@ external = "Alt + Meta"
 "move + 8" = { switch_to_workspace = 8 }
 "move + 9" = { switch_to_workspace = 9 }
 
-"transform + H" = { move_node = "left" }
-"transform + J" = { move_node = "down" }
-"transform + K" = { move_node = "up" }
-"transform + L" = { move_node = "right" }
+"transform + Left" = { move_node = "left" }
+"transform + Down" = { move_node = "down" }
+"transform + Up" = { move_node = "up" }
+"transform + Right" = { move_node = "right" }
 
 "transform + 0" = { move_window_to_workspace = 0 }
 "transform + 1" = { move_window_to_workspace = 1 }
@@ -539,6 +538,9 @@ external = "Alt + Meta"
 "transform + 9" = { move_window_to_workspace = 9 }
 
 "transform + C" = "center_selection"
+
+"external + A" = "toggle_space_activated"
+"external + F" = "toggle_window_floating"
 
 # "Alt + Tab" = "switch_to_last_workspace"
 
@@ -583,10 +585,10 @@ external = "Alt + Meta"
 "move + F" = { focus_display = "right" }
 
 # Move a window to a display (by index, UUID, or direction)
-"external + K" = { move_window_to_display = { selector = "up" } }
-"external + J" = { move_window_to_display = { selector = "down" } }
-"external + H" = { move_window_to_display = { selector = "left" } }
-"external + L" = { move_window_to_display = { selector = "right" } }
+"external + Up" = { move_window_to_display = { selector = "up" } }
+"external + Down" = { move_window_to_display = { selector = "down" } }
+"external + Left" = { move_window_to_display = { selector = "left" } }
+"external + Right" = { move_window_to_display = { selector = "right" } }
 # "external + A" = { move_window_to_display = { selector = 0 } }
 
 # Move the active workspace to another display. Add `wrap_around = true` to cycle at an edge.
