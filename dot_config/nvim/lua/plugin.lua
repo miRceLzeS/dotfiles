@@ -26,11 +26,14 @@ vim.api.nvim_create_autocmd("VimEnter", {
 })
 
 local lazy = function(fn)
+  local t = type(fn)
+  assert(t == "function", string.format("lazy setup expect 'function', get: '%s'", t))
+
   vim.api.nvim_create_autocmd("User", {
     group = group,
     pattern = "VeryLazy",
     once = true,
-    callback = function() if type(fn) == "function" then fn() end end,
+    callback = fn,
   })
 end
 
@@ -527,4 +530,3 @@ keymap.map("n", "<Leader>r", function()
   grug_far_ensure_setup()
   return "<Cmd>GrugFar<CR>"
 end, { expr = true })
-
