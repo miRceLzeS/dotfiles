@@ -26,6 +26,15 @@ keymap.map("n", "<C-S-Down>", function() dr.resize("j") end)
 keymap.map("n", "<C-S-Left>", function() dr.resize("h") end)
 keymap.map("n", "<C-S-Right>", function() dr.resize("l") end)
 
+local kitty = require("plugin.kitty")
+kitty.setup()
+
+for _, key in ipairs({ "h", "j", "k", "l" }) do
+  keymap.map("n", "<C-w>" .. key, function()
+    kitty.navigate(key)
+  end)
+end
+
 -- ==========
 -- Helper
 -- ==========

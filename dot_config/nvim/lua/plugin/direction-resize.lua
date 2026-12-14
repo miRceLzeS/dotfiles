@@ -1,30 +1,29 @@
 local M = {}
 
-function M.resize(dir, amount)
+function M.resize(dir, step)
   local fn = vim.fn
-  local api = vim.api
-  local win = api.nvim_get_current_win()
-  local nr = fn.winnr()
-
-  amount = amount or 3
+  local win = fn.winnr()
+  step = step or 2
 
   -- ignore floating window
-  if api.nvim_win_get_config(win).relative ~= "" then return end
+  if vim.api.nvim_win_get_config(0).relative ~= "" then
+    return
+  end
 
   if dir == "h" or dir == "l" then
-    local offset = dir == "h" and -amount or amount
+    local offset = dir == "h" and -step or step
 
-    if fn.winnr("l") ~= nr then
+    if fn.winnr("l") ~= win then
       fn.win_move_separator(win, offset)
-    elseif fn.winnr("h") ~= nr then
+    elseif fn.winnr("h") ~= win then
       fn.win_move_separator(fn.winnr("h"), offset)
     end
   elseif dir == "k" or dir == "j" then
-    local offset = dir == "k" and -amount or amount
+    local offset = dir == "k" and -step or step
 
-    if fn.winnr("j") ~= nr then
+    if fn.winnr("j") ~= win then
       fn.win_move_statusline(win, offset)
-    elseif fn.winnr("k") ~= nr then
+    elseif fn.winnr("k") ~= win then
       fn.win_move_statusline(fn.winnr("k"), offset)
     end
   end
