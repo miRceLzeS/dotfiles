@@ -2,6 +2,31 @@ local keymap = require("keymap")
 local autocmd = require("autocmd").autocmd
 
 -- ==========
+-- Builtin plugins
+-- ==========
+
+-- undo / redo
+vim.cmd.packadd("nvim.undotree")
+keymap.map("n", "U", "<C-r>", { desc = "Redo" })
+keymap.map("n", "<Leader>uu", "<Cmd>Undotree<CR>")
+
+-- modifiable zip file
+vim.g.loaded_nvim_zip_plugin = 1
+vim.cmd.packadd("old-zip")
+
+-- file explorer
+keymap.map("n", "<Leader>e", "<Plug>(nvim-dir-up)")
+
+-- ==========
+-- Native plugins
+-- ==========
+local dr = require("plugin.direction-resize")
+keymap.map("n", "<C-S-Up>", function() dr.resize("k") end)
+keymap.map("n", "<C-S-Down>", function() dr.resize("j") end)
+keymap.map("n", "<C-S-Left>", function() dr.resize("h") end)
+keymap.map("n", "<C-S-Right>", function() dr.resize("l") end)
+
+-- ==========
 -- Helper
 -- ==========
 
@@ -151,36 +176,23 @@ lazy(function()
   })
 end)
 
-
--- ==========
--- Editor
--- ==========
-
-packadd({ "https://github.com/stevearc/oil.nvim" })
-require("oil").setup({
-  columns = {
-    "permissions",
-    "size",
-    "mtime",
-    "icon",
-  },
-  use_default_keymaps = false,
-  keymaps = {
-    ["H"] = { "actions.parent", mode = "n" },
-    ["L"] = { "actions.select", mode = "n" },
-    ["<CR>"] = { "actions.select", mode = "n" },
-    ["<Tab>"] = { "actions.preview", mode = "n" },
-    ["."] = { "actions.open_cwd", mode = "n" },
-    ["q"] = { "actions.close", mode = "n" },
-    ["<Leader>r"] = { "actions.refresh", mode = "n" },
-  },
-  view_options = { show_hidden = true },
-})
-keymap.map({ "n", "x" }, "<Leader>o", "<Cmd>Oil<CR>")
-
 -- ==========
 -- Editing
 -- ==========
+
+-- brackets
+autocmd({ "CmdlineEnter", "InsertEnter" }, {
+  once = true,
+  callback = function()
+    packadd({
+      "https://github.com/nvim-mini/mini.pairs",
+      "https://github.com/nvim-mini/mini.surround",
+    })
+
+    require("mini.pairs").setup()
+    require("mini.surround").setup()
+  end
+})
 
 -- lsp
 packadd({ "https://github.com/neovim/nvim-lspconfig" })
@@ -200,6 +212,7 @@ vim.lsp.enable({
   "rust_analyzer",
   "gopls",
   "lua_ls",
+  "pylsp",
 })
 
 -- completion
@@ -257,19 +270,6 @@ lazy(function()
   })
 end)
 
-autocmd({ "CmdlineEnter", "InsertEnter" }, {
-  once = true,
-  callback = function()
-    packadd({
-      "https://github.com/nvim-mini/mini.pairs",
-      "https://github.com/nvim-mini/mini.surround",
-    })
-
-    require("mini.pairs").setup()
-    require("mini.surround").setup()
-  end
-})
-
 autocmd("BufReadPost", {
   once = true,
   pattern = "*.md",
@@ -279,94 +279,26 @@ autocmd("BufReadPost", {
   end
 })
 
-local multicursor
-local multicursor_ensure_setup = function()
-  packadd({ "https://github.com/jake-stewart/multicursor.nvim" })
+local grug_far
+local grug_far_ensure_setup = function()
+  packadd({ "https://github.com/MagicDuck/grug-far.nvim" })
 
-  if not multicursor then
-    multicursor = require("multicursor-nvim")
-    multicursor.setup()
-    multicursor.addKeymapLayer(function(layerset)
-      layerset("n", "<Esc>", multicursor.clearCursors)
-    end)
+  if not grug_far then
+    grug_far = require("grug-far")
+    grug_far.setup({
+      windowCreationCommand = "botright split"
+    })
   end
 end
 
-keymap.map({ "n", "x", "i" }, "<M-k>", function()
-  multicursor_ensure_setup()
-  multicursor.lineAddCursor(-1)
-end)
-
-keymap.map({ "n", "x", "i" }, "<M-j>", function()
-  multicursor_ensure_setup()
-  multicursor.lineAddCursor(1)
-end)
-
-keymap.map({ "n", "x", "i" }, "<M-p>", function()
-  multicursor_ensure_setup()
-  multicursor.matchAddCursor(-1)
-end)
-
-keymap.map({ "n", "x", "i" }, "<M-n>", function()
-  multicursor_ensure_setup()
-  multicursor.matchAddCursor(1)
-end)
-
-keymap.map({ "n", "x", "i" }, "<M-a>", function()
-  multicursor_ensure_setup()
-  multicursor.matchAllAddCursors()
-end)
-
-keymap.map("n", "<M-|>", function()
-  multicursor_ensure_setup()
-  multicursor.alignCursors()
-end)
-
-keymap.map("x", "I", function()
-  multicursor_ensure_setup()
-  multicursor.insertVisual()
-end)
-
-keymap.map("x", "A", function()
-  multicursor_ensure_setup()
-  multicursor.appendVisual()
-end)
+keymap.map("n", "<Leader>r", function()
+  grug_far_ensure_setup()
+  return "<Cmd>GrugFar<CR>"
+end, { expr = true })
 
 -- ==========
 -- MISC
 -- ==========
-
-lazy(function()
-  packadd({ "https://github.com/smart-splits-nvim/backend-kitty" })
-  packadd({ "https://github.com/mrjones2014/smart-splits.nvim" })
-
-  local sp = require("smart-splits")
-  sp.setup({
-    mux = { backend = "smart-splits-backend-kitty" },
-    move = { at_edge = "wrap" },
-    swap = { move_cursor = true },
-  })
-
-  local mappings = {
-    ["<C-k>"] = sp.move_cursor_up,
-    ["<C-j>"] = sp.move_cursor_down,
-    ["<C-h>"] = sp.move_cursor_left,
-    ["<C-l>"] = sp.move_cursor_right,
-
-    ["<C-S-Up>"] = sp.resize_up,
-    ["<C-S-Down>"] = sp.resize_down,
-    ["<C-S-Left>"] = sp.resize_left,
-    ["<C-S-Right>"] = sp.resize_right,
-
-    ["<C-x>k"] = sp.swap_buf_up,
-    ["<C-x>j"] = sp.swap_buf_down,
-    ["<C-x>h"] = sp.swap_buf_left,
-    ["<C-x>l"] = sp.swap_buf_right,
-  }
-  for lhs, rhs in pairs(mappings) do
-    keymap.map({ "n", "x" }, lhs, rhs)
-  end
-end)
 
 autocmd("InsertEnter", {
   once = true,
@@ -409,45 +341,6 @@ keymap.map("n", "<Leader>l", function()
   quicker.toggle({ loclist = true })
 end)
 
-local overseer
-local overseer_ensure_setup = function()
-  packadd({ "https://github.com/stevearc/overseer.nvim" })
-
-  if not overseer then
-    overseer = require("overseer")
-    overseer.setup()
-  end
-end
-
-keymap.map({ "n", "x" }, "<Leader>tt", function()
-  overseer_ensure_setup()
-  return "<Cmd>OverseerToggle<CR>"
-end, { expr = true })
-
-keymap.map({ "n", "x" }, "<Leader>tr", function()
-  overseer_ensure_setup()
-  return "<Cmd>OverseerRun<CR>"
-end, { expr = true })
-
-keymap.map({ "n", "x" }, "<Leader>ta", function()
-  overseer_ensure_setup()
-  return "<Cmd>OverseerTaskAction<CR>"
-end, { expr = true })
-
-local neogit
-local neogit_ensure_setup = function()
-  packadd({ "https://github.com/neogitorg/neogit" })
-
-  if not neogit then
-    neogit = require("neogit")
-  end
-end
-
-keymap.map({ "n", "x" }, "<Leader>g", function()
-  neogit_ensure_setup()
-  return "<Cmd>Neogit<CR>"
-end, { expr = true })
-
 lazy(function()
   packadd({ "https://github.com/ibhagwan/fzf-lua" })
   local fzf_lua = require("fzf-lua")
@@ -477,56 +370,33 @@ lazy(function()
     },
   })
 
-  keymap.map("n", "gr", fzf_lua.lsp_references)
+  local mappings = {
+    ["gr"] = fzf_lua.lsp_references,
+    ["gd"] = fzf_lua.lsp_definitions,
+    ["gi"] = fzf_lua.lsp_implementations,
 
-  keymap.map("n", "gd", fzf_lua.lsp_definitions)
+    ["<Leader>s"] = fzf_lua.lsp_document_symbols,
+    ["<Leader>S"] = fzf_lua.lsp_workspace_symbols,
+    ["<Leader>/"] = fzf_lua.live_grep,
 
-  keymap.map("n", "gi", fzf_lua.lsp_implementations)
-
-  keymap.map("n", "<Leader>s", fzf_lua.lsp_document_symbols)
-
-  keymap.map("n", "<Leader>S", fzf_lua.lsp_workspace_symbols)
-
-  keymap.map("n", "<Leader>/", fzf_lua.live_grep)
-
-  keymap.map("n", "<Leader>f", function()
-    fzf_lua.files({ cwd = vim.uv.cwd() })
-  end)
-
-  keymap.map("n", "<Leader>F", function()
-    fzf_lua.files({ cwd = require("util").getroot() })
-  end)
-
-  keymap.map("n", "<Leader>h", function()
-    fzf_lua.oldfiles({
-      cwd = vim.uv.cwd(),
-      cwd_only = true,
-      include_current_session = true,
-    })
-  end)
-
-  keymap.map("n", "<Leader>H", function()
-    fzf_lua.oldfiles({
-      cwd = require("util").getroot(),
-      cwd_only = true,
-      include_current_session = true,
-    })
-  end)
-end)
-
-local grug_far
-local grug_far_ensure_setup = function()
-  packadd({ "https://github.com/MagicDuck/grug-far.nvim" })
-
-  if not grug_far then
-    grug_far = require("grug-far")
-    grug_far.setup({
-      windowCreationCommand = "botright split"
-    })
+    ["<Leader>f"] = function() fzf_lua.files({ cwd = vim.uv.cwd() }) end,
+    ["<Leader>F"] = function() fzf_lua.files({ cwd = require("util").getroot() }) end,
+    ["<Leader>h"] = function()
+      fzf_lua.oldfiles({
+        cwd = vim.uv.cwd(),
+        cwd_only = true,
+        include_current_session = true,
+      })
+    end,
+    ["<Leader>H"] = function()
+      fzf_lua.oldfiles({
+        cwd = require("util").getroot(),
+        cwd_only = true,
+        include_current_session = true,
+      })
+    end,
+  }
+  for lhs, rhs in pairs(mappings) do
+    keymap.map("n", lhs, rhs)
   end
-end
-
-keymap.map("n", "<Leader>r", function()
-  grug_far_ensure_setup()
-  return "<Cmd>GrugFar<CR>"
-end, { expr = true })
+end)

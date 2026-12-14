@@ -3,11 +3,7 @@ M.autocmd = vim.api.nvim_create_autocmd
 
 local keymap = require("keymap")
 
-M.autocmd("TextYankPost", {
-  callback = function()
-    vim.highlight.on_yank({ higroup = "IncSearch", timeout = 150 })
-  end,
-})
+M.autocmd("TextYankPost", { callback = function() vim.hl.hl_op() end })
 
 M.autocmd("FileType", {
   pattern = "*",
@@ -58,6 +54,7 @@ M.autocmd("LspAttach", {
     keymap.del({ "n", "x" }, "g0")
     keymap.del({ "i" }, "<C-s>")
     keymap.del({ "n" }, "K", { buf = ev.buf })
+
     keymap.map({ "n", "x" }, "<M-r>", lsp.buf.rename)
     keymap.map({ "n", "x" }, "<Leader>uh", lsp.buf.hover)
 
