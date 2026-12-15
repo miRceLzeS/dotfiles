@@ -1,2 +1,11 @@
 color:
   theme: custom
+
+ignore-globs:
+  - .git
+  - target
+  - __pycache__
+  - .venv
+  - dist
+  - build
+  - node_modules

@@ -3,12 +3,13 @@ if command -q lsd
     command lsd $argv
   end
 
-  function la --wraps "lsd -Al"
-    command lsd -Al $argv
+  function la --wraps "lsd"
+    command lsd --tree -Al --depth 1 $argv
   end
 
-  function ltr --wraps "lsd --tree"
-    command lsd --tree $argv
+  function ltr --wraps "lsd"
+    command lsd --tree -Al --depth 3 $argv
   end
 end
+
 
