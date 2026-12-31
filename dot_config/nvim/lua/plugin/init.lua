@@ -1,5 +1,5 @@
 local keymap = require("keymap")
-local autocmd = require("autocmd").autocmd
+local autocmd = vim.api.nvim_create_autocmd
 
 -- ==========
 -- Builtin plugins
@@ -28,9 +28,8 @@ keymap.map("n", "<C-S-Right>", function() dr.resize("l") end)
 
 local kitty = require("plugin.kitty")
 kitty.setup()
-
 for _, key in ipairs({ "h", "j", "k", "l" }) do
-  keymap.map("n", "<C-w>" .. key, function()
+  keymap.map("n", "<C-" .. key .. ">", function()
     kitty.navigate(key)
   end)
 end
@@ -46,7 +45,7 @@ end
 
 local group = vim.api.nvim_create_augroup("LazyPack", {})
 
-vim.api.nvim_create_autocmd("VimEnter", {
+autocmd("VimEnter", {
   group = group,
   once = true,
   callback = function()

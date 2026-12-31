@@ -1,4 +1,4 @@
-function list-file-on
+function list-file-on --description "Display file-tree under current directory on given window"
   set -q KITTY_WINDOW_ID; or return 1
 
   if not set -q argv[1]
@@ -18,5 +18,4 @@ function list-file-on
 
   set -g KITTY_LS_PANE "$argv[1]"
 end
-
 

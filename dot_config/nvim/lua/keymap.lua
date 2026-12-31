@@ -25,12 +25,8 @@ M.nop({ "n", "v" }, "S")
 M.nop({ "n", "v", "i" }, "<C-n>")
 M.nop({ "n", "v", "i" }, "<C-p>")
 
-M.map("n", "<Esc>", function()
-  vim.cmd("nohlsearch")
-
-  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
-  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
-end)
+local ctrl_l = vim.fn.maparg("<C-l>", "n")
+M.map("n", "<Esc>", "<Esc>" .. ctrl_l)
 M.map("t", "<Esc>", "<C-\\><C-n>")
 
 M.map("n", "<Leader><Space>", ":")
@@ -50,6 +46,12 @@ M.map("x", "n", "'Nn'[v:searchforward]", { expr = true })
 M.map("x", "N", "'nN'[v:searchforward]", { expr = true })
 
 -- === editing ===
+M.map("n", "K", function()
+  if vim.fn.line(".") > 1 then
+    vim.cmd("normal! kJ")
+  end
+end, { desc = "Join to previous line" })
+
 M.map("n", "<M-Up>", "<Cmd>m .-2<CR>==")
 M.map("n", "<M-Down>", "<Cmd>m .+1<CR>==")
 M.map("x", "<M-Up>", ":m '<-2<CR>gv=gv")

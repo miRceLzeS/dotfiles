@@ -1,6 +1,6 @@
 if test (uname) = Darwin
-  if type -q brew
-    fish_add_path -m (brew --prefix)/bin
+  if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv fish | source
   end
 
   set -l lldb_dap (xcrun --find lldb-dap 2>/dev/null)

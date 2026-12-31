@@ -9,7 +9,7 @@ if command -q fzf
     -E node_modules
 
   set -gx FZF_DEFAULT_COMMAND '
-    fd -tf -u $fd_excl'
+    fd --unrestricted --type f $fd_excl'
 
   set -gx FZF_DEFAULT_OPTS "
     --height=45%
@@ -23,14 +23,14 @@ if command -q fzf
     --color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
 
   set -gx FZF_CTRL_T_COMMAND '
-    fd -tf -u $fd_excl . $dir'
+    fd --unrestricted --type f $fd_excl . $dir'
 
   set -gx FZF_CTRL_T_OPTS "
     --preview 'bat -f -n {}'
     --preview-window=right:50%:wrap"
 
   set -gx FZF_ALT_C_COMMAND '
-    fd -td -u $fd_excl'
+    fd --unrestricted --type d $fd_excl'
 
   set -gx FZF_CTRL_R_OPTS "
     --preview 'echo {}'
